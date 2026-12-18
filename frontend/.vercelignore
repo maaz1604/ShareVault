@@ -1,0 +1,7 @@
+.env*
+tests/
+test-results/
+playwright-report/
+playwright.config.ts
+Dockerfile
+nginx.conf

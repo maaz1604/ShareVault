@@ -1,0 +1,272 @@
+{
+  "info": {
+    "name": "ShareVault",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health",
+        "header": []
+      }
+    },
+    {
+      "name": "POST auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Sam\",\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code<300) pm.collectionVariables.set(\"jwt\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code<300) pm.collectionVariables.set(\"jwt\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET auth/profile",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/profile",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST files/upload",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/files/upload",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": null
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code<300) pm.collectionVariables.set(\"id\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET files",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/files",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET files/{{id}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/files/{{id}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET files/{{id}}/download",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/files/{{id}}/download",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST files/{{id}}/share",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/files/{{id}}/share",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"hours\":24}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code<300) pm.collectionVariables.set(\"token\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET files/{{id}}/share",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/files/{{id}}/share",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET share/{{token}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/share/{{token}}",
+        "header": []
+      }
+    },
+    {
+      "name": "GET share/{{token}}/download",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/share/{{token}}/download",
+        "header": []
+      }
+    },
+    {
+      "name": "GET dashboard/stats",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/dashboard/stats",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DELETE files/{{id}}/share",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/files/{{id}}/share",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DELETE files/{{id}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/files/{{id}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      }
+    }
+  ]
+}
